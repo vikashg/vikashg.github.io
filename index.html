@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vikash Gupta</title>
+<meta name="description" content="Vikash Gupta, PhD, CIIP. Healthcare AI at AWS. Former Assistant Professor of Radiology.">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav><div>
+<a href="index.html" class="on">About</a>
+<a href="experience.html">Experience</a>
+<a href="work.html">Projects</a>
+<a href="research.html">Research</a>
+<a href="papers.html">Papers</a>
+<a href="writing.html">Writing</a>
+<a href="watch.html">Watch</a>
+<a href="education.html">Education</a>
+<a href="certifications.html">Certifications</a>
+</div></nav>
+<section class="stage">
+<div class="stage-copy">
+<p class="kicker">Healthcare AI · Seattle</p>
+<h1>Vikash Gupta</h1>
+<p>Senior Solutions Architect at AWS.<br>Former Assistant Professor of Radiology at Mayo Clinic.</p>
+<p class="links"><a href="mailto:write2vikash@gmail.com">Email</a><a href="https://www.linkedin.com/in/vikashgupta1/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://scholar.google.com/citations?user=EC4hMYYAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://github.com/vikashg" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+</div>
+<img class="portrait" src="img/headshot.jpg" alt="Portrait of Vikash Gupta">
+</section>
+<nav class="tiles" aria-label="Sections">
+<a href="experience.html"><strong>Experience</strong><span>AWS, Mayo Clinic, Ohio State, USC</span></a>
+<a href="work.html"><strong>Projects</strong><span>MedAnvil, PATHGEN, USGEN</span></a>
+<a href="papers.html"><strong>Papers</strong><span>Imaging, brain, and clinical AI</span></a>
+<a href="watch.html"><strong>Watch</strong><span>Talks, builds, and flying</span></a>
+</nav>
+<section class="news" aria-label="Latest papers, abstracts, and talks">
+<h2>Latest</h2>
+<p class="src">My papers, abstracts, the book, and talks.</p>
+<div class="news-list" id="news-list"></div>
+</section>
+<section class="cloud" aria-label="Areas I work on">
+<h2>What I work on</h2>
+<p class="cloud-words cloud-spin">
+<a class="wc s5 c0" href="work.html">Healthcare AI</a>
+<a class="wc s5 c1" href="papers.html">Medical imaging</a>
+<a class="wc s4 c2" href="papers.html">Radiology</a>
+<a class="wc s4 c3" href="work.html">MONAI</a>
+<a class="wc s4 c0" href="papers.html">Deep learning</a>
+<a class="wc s4 c1" href="work.html">Agentic AI</a>
+<a class="wc s3 c2" href="work.html">Diffusion models</a>
+<a class="wc s3 c3" href="work.html">Amazon SageMaker</a>
+<a class="wc s3 c0" href="research.html">Brain MRI</a>
+<a class="wc s3 c1" href="work.html">Digital pathology</a>
+<a class="wc s3 c2" href="work.html">MLOps</a>
+<a class="wc s2 c3" href="papers.html">Segmentation</a>
+<a class="wc s2 c0" href="papers.html">Federated learning</a>
+<a class="wc s2 c1" href="work.html">Prior authorization</a>
+<a class="wc s2 c2" href="papers.html">Breast imaging</a>
+<a class="wc s2 c3" href="papers.html">Cardiac CT</a>
+<a class="wc s2 c0" href="work.html">Ultrasound</a>
+<a class="wc s2 c1" href="papers.html#talks">AI governance</a>
+<a class="wc s2 c2" href="work.html">Synthetic data</a>
+<a class="wc s1 c3" href="work.html">FHIR</a>
+<a class="wc s1 c0" href="work.html">Strands Agents</a>
+<a class="wc s1 c1" href="research.html">White matter</a>
+<a class="wc s1 c2" href="research.html">Diffusion tensor imaging</a>
+<a class="wc s1 c3" href="papers.html">Fracture detection</a>
+<a class="wc s1 c0" href="papers.html">Transfer learning</a>
+<a class="wc s1 c1" href="writing.html">C++ and CUDA</a>
+<a class="wc s1 c2" href="papers.html">Fairness</a>
+<a class="wc s1 c3" href="work.html">Speech agents</a>
+</p>
+</section>
+<script>
+(function () {
+  var box = document.querySelector(".cloud-spin");
+  if (!box) return;
+  var words = Array.prototype.slice.call(box.querySelectorAll("a"));
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var bases = null, spin = 0, last = 0, sway = 0.2;
+  function pack(fit) {
+    words.forEach(function (w, i) { w.style.fontSize = (bases[i] * fit) + "px"; });
+    var gap = 10;
+    var items = words.map(function (w) {
+      return { el: w, hw: w.offsetWidth / 2, hh: w.offsetHeight / 2 };
+    }).sort(function (a, b) { return (b.hw * b.hh) - (a.hw * a.hh); });
+    var placed = [];
+    items.forEach(function (it, n) {
+      if (!placed.length) { it.x = 0; it.y = 0; placed.push(it); return; }
+      var ang = n, found = false;
+      for (var i = 0; i < 12000 && !found; i++) {
+        ang += 0.55;
+        var dist = 6 + i * 0.85;
+        var x = Math.cos(ang) * dist, y = Math.sin(ang) * dist * 0.62;
+        var ok = true;
+        for (var j = 0; j < placed.length; j++) {
+          var p = placed[j];
+          if (Math.abs(x - p.x) < it.hw + p.hw + gap && Math.abs(y - p.y) < it.hh + p.hh + gap) { ok = false; break; }
+        }
+        if (ok) { it.x = x; it.y = y; placed.push(it); found = true; }
+      }
+      if (!found) { it.x = 0; it.y = 0; placed.push(it); }
+    });
+    var minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+    placed.forEach(function (p) {
+      p.el._x = p.x; p.el._y = p.y;
+      minX = Math.min(minX, p.x - p.hw); maxX = Math.max(maxX, p.x + p.hw);
+      minY = Math.min(minY, p.y - p.hh); maxY = Math.max(maxY, p.y + p.hh);
+    });
+    var bw = maxX - minX, bh = maxY - minY;
+    var extra = (bw / 2) * Math.sin(sway);
+    box._bw = bw;
+    box.style.height = (bh + extra * 2 + 8) + "px";
+    return bw;
+  }
+  function fit() {
+    if (!bases) bases = words.map(function (w) { return parseFloat(getComputedStyle(w).fontSize) || 16; });
+    var avail = box.clientWidth || 640;
+    var scale = 1, size = pack(scale);
+    for (var i = 0; i < 5 && size > avail - 8 && scale > 0.62; i++) {
+      scale *= (avail - 8) / size;
+      size = pack(scale);
+    }
+  }
+  function place() {
+    var ang = Math.sin(spin) * sway;
+    var c = Math.cos(ang), s = Math.sin(ang);
+    var cx = box.clientWidth / 2, cy = box.clientHeight / 2;
+    words.forEach(function (w) {
+      var x = w._x * c - w._y * s;
+      var y = w._x * s + w._y * c;
+      w.style.left = (cx + x - w.offsetWidth / 2) + "px";
+      w.style.top = (cy + y - w.offsetHeight / 2) + "px";
+    });
+  }
+  function frame(now) {
+    if (!last) last = now;
+    var dt = Math.min(40, now - last);
+    last = now;
+    spin += dt / 2800;
+    place();
+    requestAnimationFrame(frame);
+  }
+  function start() {
+    fit();
+    place();
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+  else start();
+  window.addEventListener("resize", function () { fit(); place(); });
+})();
+</script>
+<script>
+(function () {
+  var stories = [
+    ["2027", "Abstract", "Training a denoising diffusion model from scratch on nine pullbacks", "papers.html#abstracts", "Submitted"],
+    ["2026", "Book", "Deep Learning with C++", "writing.html"],
+    ["2026", "Abstract", "Streamlining patient intake using agentic chatbots for healthcare", "papers.html#abstracts"],
+    ["2025", "Blog", "Validate radiology reports using Amazon Nova", "https://aws.amazon.com/blogs/industries/validate-radiology-reports-using-amazon-nova/"],
+    ["2025", "Blog", "Transform healthcare prior authorization with AI agents", "https://aws.amazon.com/blogs/industries/transform-healthcare-prior-authorization-with-ai-agents/"],
+    ["2025", "Abstract", "An AI-based disease classification tool for spine X-rays", "papers.html#abstracts"],
+    ["2023", "Talk", "AI governance, SIIM", "papers.html#talks"],
+    ["2022", "Paper", "Pre-deployment assessment of an AI model for lead-less devices on chest X-ray", "papers.html"]
+  ];
+  var list = document.getElementById("news-list");
+  function link(href) {
+    var a = document.createElement("a");
+    a.href = href;
+    if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+    return a;
+  }
+  stories.forEach(function (s) {
+    var a = link(s[3]);
+    var time = document.createElement("time"); time.textContent = s[0];
+    var src = document.createElement("span"); src.textContent = s[1];
+    var title = document.createElement("span");
+    title.appendChild(document.createTextNode(s[2]));
+    if (s[4]) {
+      var flag = document.createElement("span");
+      flag.className = "flag";
+      flag.textContent = s[4];
+      title.appendChild(flag);
+    }
+    a.append(time, src, title);
+    list.appendChild(a);
+  });
+})();
+</script>
+<p class="home-note">© 2026 Vikash Gupta. Views are my own.</p>
+</body>
+</html>

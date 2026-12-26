@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research · Vikash Gupta</title>
+<meta name="description" content="Vikash Gupta, PhD, CIIP. Healthcare AI at AWS. Former Assistant Professor of Radiology.">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav><div>
+<a href="index.html">About</a>
+<a href="experience.html">Experience</a>
+<a href="work.html">Projects</a>
+<a href="research.html" class="on">Research</a>
+<a href="papers.html">Papers</a>
+<a href="writing.html">Writing</a>
+<a href="watch.html">Watch</a>
+<a href="education.html">Education</a>
+<a href="certifications.html">Certifications</a>
+</div></nav>
+<main>
+<section id="research">
+<h2>Research</h2>
+<div class="wgrid"><button class="wtile" data-dlg="r0" aria-haspopup="dialog"><span class="wimg"><img src="img/research-0.jpg" alt="" loading="lazy"></span><strong>A coordinate system for the brain: Applications to white matter clustering</strong><span class="sub">The human brain may be considered as a genus-0 shape, topologically equivalent to a...</span></button><button class="wtile" data-dlg="r1" aria-haspopup="dialog"><span class="wimg"><img src="img/research-1.png" alt="" loading="lazy"></span><strong>Population specific brain atlases and probabilistic regions of interest (ROIs)</strong><span class="sub">Spatial normalization is one of the most important steps in population based statistical...</span></button><button class="wtile" data-dlg="r2" aria-haspopup="dialog"><span class="wimg"><img src="img/research-3.jpg" alt="" loading="lazy"></span><strong>Super-resolution of clinical diffusion tensor images using a spatial prior</strong><span class="sub">Diffusion Tensor Imaging (DTI) provides us with valuable information about the white...</span></button><button class="wtile" data-dlg="r3" aria-haspopup="dialog"><span class="wimg"><img src="img/research-4.jpg" alt="" loading="lazy"></span><strong>Volumetric parameterization of 3D non-convex domains</strong><span class="sub">Volumetric parameterization refers to parameterization of both the interior and boundary...</span></button></div>
+</section>
+<dialog class="wdlg" id="r0" aria-label="A coordinate system for the brain: Applications to white matter clustering"><div class="wbody"><button class="wclose" type="button">Close</button><h3>A coordinate system for the brain: Applications to white matter clustering</h3>
+<figure><img src="img/research-0.jpg" alt="Iso-surface map, spherical representation, and shape center location in the MNI template"><figcaption>Iso-surface map, spherical representation, and the shape center in the MNI template.</figcaption></figure>
+<p>The human brain may be considered as a genus-0 shape, topologically equivalent to a sphere. Various methods have been used in the past to transform the brain surface to that of a sphere using harmonic energy minimization methods used for cortical surface matching. However, very few methods have studied volumetric parameterization of the brain using a spherical embedding. Volumetric parameterization is typically used for complicated geometric problems like shape matching, morphing and iso-geometric analysis. Using conformal mapping techniques, we can establish a bijective mapping between the brain and the topologically equivalent sphere. Our hypothesis is that shape analysis problems are simplified when the shape is defined in an intrinsic coordinate system. Our goal is to establish such a coordinate system for the brain. The efficacy of the method is demonstrated with a white matter clustering problem. Initial results show promise for future investigation in these parameterization techniques and their application to other problems related to computational anatomy like registration and segmentation.</p>
+
+</div></dialog><dialog class="wdlg" id="r1" aria-label="Population specific brain atlases and probabilistic regions of interest (ROIs)"><div class="wbody"><button class="wclose" type="button">Close</button><h3>Population specific brain atlases and probabilistic regions of interest (ROIs)</h3>
+<p>Spatial normalization is one of the most important steps in population based statistical analysis of brain images. This involves normalizing all the brain images to a pre-defined template or a population specific template. With multiple emerging imaging modalities, it is quintessential to develop a method for building a joint template that is a statistical representation of the given population across different modalities. It is possible to create different population specific templates in different modalities using existing methods. However, they do not give an opportunity for voxelwise comparison of different modalities. A multimodal brain template with probabilistic region of interest (ROI) definitions will give opportunity for multivariate statistical frameworks for better understanding of brain diseases. In this paper, we propose a methodology for developing such a multimodal brain atlas using the anatomical T1 images and the diffusion tensor images (DTI), along with an automated workflow to probabilistically define the different white matter regions on the population specific multimodal template. The method will be useful to carry out ROI based statistics across different modalities even in the absence of expert segmentation.</p>
+<figure><img src="img/research-1.png" alt="A 3D rendering of the probabilistic definition of the corpus callosum"><figcaption>3D rendering of the probabilistic definition of the corpus callosum, created from 123 subjects.</figcaption></figure>
+<figure><img src="img/research-2.png" alt="Multimodal template with the DTI template overlaid on the T1 template"><figcaption>The multimodal template. The DTI template is overlaid on the T1 template.</figcaption></figure>
+
+</div></dialog><dialog class="wdlg" id="r2" aria-label="Super-resolution of clinical diffusion tensor images using a spatial prior"><div class="wbody"><button class="wclose" type="button">Close</button><h3>Super-resolution of clinical diffusion tensor images using a spatial prior</h3>
+<p>Diffusion Tensor Imaging (DTI) provides us with valuable information about the white matter fibers and their arrangement in the brain. However, clinical DTI acquisitions are often low resolution, causing partial volume effects. In this paper, we propose a new high resolution tensor estimation method. This method makes use of the spatial correlation between neighboring voxels. Unlike some super-resolution algorithms, the proposed method does not require multiple acquisitions, thus it is better suited for clinical situations. The method relies on a maximum likelihood strategy for tensor estimation to optimally account for the noise and an anisotropic regularization prior to promote smoothness in homogeneous areas while respecting the edges. To the best of our knowledge, this is the first method to produce high resolution tensor images from a single low resolution acquisition. We demonstrate the efficiency of the method on synthetic low-resolution data and real clinical data. The results show statistically significant improvements in fiber tractography.</p>
+<p><a href="https://github.com/vikashg/SuperResolutionDTI" target="_blank" rel="noopener noreferrer">Source code in C++</a></p>
+<figure><img src="img/research-3.jpg" alt="Fiber tractography and fiber length histograms for resampling versus HR tensor estimation"><figcaption>The HR tensor estimation method increases the number of white matter tracts and also their length.</figcaption></figure>
+
+</div></dialog><dialog class="wdlg" id="r3" aria-label="Volumetric parameterization of 3D non-convex domains"><div class="wbody"><button class="wclose" type="button">Close</button><h3>Volumetric parameterization of 3D non-convex domains</h3>
+<p>Volumetric parameterization refers to parameterization of both the interior and boundary of a 3D model. It is a much harder problem compared to surface parameterization, where a parametric representation is worked out only for the boundary of a 3D model (which is a surface). Volumetric parameterization is typically helpful in solving complicated geometric problems pertaining to shape matching, morphing, path planning of robots, and isogeometric analysis. A novel method is proposed in which a volume parameterization is developed by mapping a general non-convex (genus-0) domain to its topologically equivalent convex domain. In order to achieve a continuous and bijective mapping of a domain, first we use the harmonic function to establish a potential field over the domain. The gradients of the potential values are used to track the streamlines which originate from the boundary and converge to a single point, referred to as the shape center. Each streamline approaches the shape center at a unique polar angle and azimuthal angle. Once all the three parameters (potential value, polar angle, azimuthal angle) necessary to represent any point in the given domain are available, the domain is said to be parameterized. Using our method, given a 3D non-convex domain, we can parameterize the surface as well as the interior of the domain. The proposed method is implemented and the algorithm is tested on many standard cases to demonstrate the effectiveness.</p>
+<figure><img src="img/research-4.jpg" alt="A non-convex head domain and its flat atlas"><figcaption>Converting a non-convex domain (a head, in this case) to a flat atlas.</figcaption></figure>
+</div></dialog>
+<footer>© 2026 Vikash Gupta. Views are my own and do not represent my employer.</footer>
+<script>
+document.querySelectorAll('.wtile').forEach(function(b){
+  b.addEventListener('click',function(){document.getElementById(b.dataset.dlg).showModal();});
+});
+document.querySelectorAll('dialog.wdlg').forEach(function(d){
+  d.addEventListener('click',function(e){if(e.target===d)d.close();});
+  d.querySelector('.wclose').addEventListener('click',function(){d.close();});
+});
+</script>
+</main></body>
+</html>

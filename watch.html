@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watch · Vikash Gupta</title>
+<meta name="description" content="Vikash Gupta, PhD, CIIP. Healthcare AI at AWS. Former Assistant Professor of Radiology.">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav><div>
+<a href="index.html">About</a>
+<a href="experience.html">Experience</a>
+<a href="work.html">Projects</a>
+<a href="research.html">Research</a>
+<a href="papers.html">Papers</a>
+<a href="writing.html">Writing</a>
+<a href="watch.html" class="on">Watch</a>
+<a href="education.html">Education</a>
+<a href="certifications.html">Certifications</a>
+</div></nav>
+<main>
+<section id="watch">
+<h2>Watch</h2>
+<p class="note">Talks, medical imaging demos, robotics builds, and flying. Each link opens on YouTube.</p>
+<div id="vids"></div>
+<p class="note"><a href="https://www.youtube.com/@VikashGupta_i" target="_blank" rel="noopener noreferrer">YouTube channel</a></p>
+</section>
+<footer>© 2026 Vikash Gupta. Views are my own and do not represent my employer.</footer>
+</main>
+<script>
+(function () {
+  var groups = [
+    ["Talks and demos", [
+      ["Iz5X6dJbKdI","MONAI on AWS SageMaker: introducing MedAnvil","Project MONAI","https://www.youtube.com/watch?v=Iz5X6dJbKdI"],
+      ["mpVEiNW9qtw","MONAI Deploy overview and demo","Opens at 24:58","https://www.youtube.com/watch?v=mpVEiNW9qtw&t=1498s"]
+    ]],
+    ["Medical imaging AI", [
+      ["0Bi1Yq-h0XY","Detecting femur fractures","Mentioned in the NVIDIA keynote, 2019","https://www.youtube.com/watch?v=0Bi1Yq-h0XY"],
+      ["JRDtNuDkx3U","Detecting stenosis in coronary arteries","3D vessel views for physicians","https://www.youtube.com/watch?v=JRDtNuDkx3U"]
+    ]],
+    ["Robotics builds", [
+      ["xPof3XxoBVs","Thumb exoskeleton","Stroke rehabilitation. IEEE ICRA 2011","https://www.youtube.com/watch?v=xPof3XxoBVs"],
+      ["2wTvbqoQgiM","Furuta pendulum","Inverted pendulum","https://www.youtube.com/watch?v=2wTvbqoQgiM"],
+      ["xsWbEP_29LA","Snake-like manipulator","Center for Mechatronics, IIT Kanpur","https://www.youtube.com/watch?v=xsWbEP_29LA"]
+    ]],
+    ["Flying", [
+      ["O7em6AoVXZo","Taking off KHEG","Home-made camera mount","https://www.youtube.com/watch?v=O7em6AoVXZo"],
+      ["LfqqxBGsRbU","Taking off, 360 GoPro","Same departure","https://www.youtube.com/watch?v=LfqqxBGsRbU"],
+      ["Dnw1uvZ2uiM","Coming in high on short final","A rainy-day approach","https://www.youtube.com/watch?v=Dnw1uvZ2uiM"]
+    ]]
+  ];
+  var host = document.getElementById("vids");
+  groups.forEach(function (g) {
+    var gh = document.createElement("h3"); gh.className = "vgroup"; gh.textContent = g[0];
+    var ul = document.createElement("ul"); ul.className = "vids";
+    g[1].forEach(function (v) {
+      var a = document.createElement("a");
+      a.href = v[3]; a.target = "_blank"; a.rel = "noopener noreferrer";
+      var img = document.createElement("img"); img.src = "img/yt-" + v[0] + ".jpg"; img.alt = ""; img.loading = "lazy";
+      var d = document.createElement("div");
+      var h = document.createElement("h3"); h.textContent = v[1];
+      var p = document.createElement("p"); p.textContent = v[2];
+      d.append(h, p); a.append(img, d); ul.appendChild(a);
+    });
+    host.append(gh, ul);
+  });
+
+})();
+</script>
+</body>
+</html>
